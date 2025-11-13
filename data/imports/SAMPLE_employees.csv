@@ -1,0 +1,6 @@
+employee_id,first_name,last_name,email,position,cohort,hire_date,employment_status,leave_reason,leave_start_date,leave_end_date,notes
+EMP001,Sarah,Johnson,sarah.j@example.com,OIC,1,2023-01-15,Active,,,,Operations manager
+EMP002,Michael,Chen,michael.c@example.com,TL,1,2023-01-15,Active,,,,Team lead for Fly project
+EMP003,Emily,Rodriguez,emily.r@example.com,Agent,2,2023-06-01,Active,,,,Data annotator
+EMP004,David,Kim,david.k@example.com,Agent,2,2023-06-01,Temp Leave,Maternity,2024-10-01,2025-01-15,Expected return Jan 2025
+EMP005,Jessica,Williams,jessica.w@example.com,TL,2,2023-06-01,Active,,,,Team lead for Retina project

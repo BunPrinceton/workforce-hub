@@ -1,0 +1,292 @@
+/* Workforce Management Hub - Custom Styles */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #0dcaf0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Card styling */
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: none;
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* Stat cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-warning,
+.card.bg-info {
+    transition: transform 0.2s;
+}
+
+.card.bg-primary:hover,
+.card.bg-success:hover,
+.card.bg-warning:hover,
+.card.bg-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Table styling */
+.table {
+    font-size: 0.9rem;
+}
+
+.table thead th {
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table tbody tr:hover {
+    background-color: #e9ecef;
+    cursor: pointer;
+}
+
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sortable:hover {
+    background-color: #495057 !important;
+}
+
+/* Status badges */
+.badge {
+    padding: 0.4em 0.6em;
+    font-size: 0.85em;
+}
+
+.status-active {
+    background-color: var(--success-color);
+}
+
+.status-leave {
+    background-color: var(--warning-color);
+    color: #000;
+}
+
+.status-resigned {
+    background-color: var(--secondary-color);
+}
+
+/* Position badges */
+.position-oic {
+    background-color: #6f42c1;
+}
+
+.position-tl {
+    background-color: var(--info-color);
+    color: #000;
+}
+
+.position-agent {
+    background-color: var(--secondary-color);
+}
+
+/* Filters */
+.form-label {
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+}
+
+.form-select,
+.form-control {
+    font-size: 0.9rem;
+}
+
+/* Column visibility toggles */
+.form-check {
+    margin-bottom: 0.4rem;
+}
+
+.form-check-label {
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* Hidden columns */
+.col-employee_id.hidden,
+.col-name.hidden,
+.col-email.hidden,
+.col-position.hidden,
+.col-cohort.hidden,
+.col-status.hidden,
+.col-project.hidden,
+.col-grant.hidden {
+    display: none;
+}
+
+/* Modal styling */
+.modal-header {
+    border-bottom: 2px solid #dee2e6;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.detail-section {
+    margin-bottom: 1.5rem;
+}
+
+.detail-section h6 {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 0.3rem;
+}
+
+.detail-row {
+    display: flex;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 600;
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.detail-value {
+    flex-grow: 1;
+}
+
+/* Loading spinner */
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: var(--secondary-color);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--secondary-color);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Button styling */
+.btn {
+    font-size: 0.9rem;
+}
+
+.btn-sm {
+    font-size: 0.85rem;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .col-email,
+    .col-grant {
+        display: none;
+    }
+
+    .card.text-white h2 {
+        font-size: 1.5rem;
+    }
+
+    .card.text-white .bi {
+        font-size: 2rem !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .card-header,
+    .col-md-3,
+    .btn,
+    th:last-child,
+    td:last-child {
+        display: none !important;
+    }
+
+    .col-md-9 {
+        width: 100% !important;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card,
+.table tbody tr {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Tooltip styling */
+.tooltip-inner {
+    max-width: 300px;
+    text-align: left;
+}
+
+/* Success message */
+.alert {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    z-index: 1050;
+    min-width: 300px;
+    animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

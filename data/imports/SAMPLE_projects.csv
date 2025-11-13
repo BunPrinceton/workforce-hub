@@ -1,0 +1,5 @@
+project_id,project_name,description,priorities,future_ideas
+FLY,Fly Project,Neural connectivity mapping in Drosophila,Complete dataset collection by Q2 2025,Expand to larval stages
+RET,Retina Project,Retinal ganglion cell analysis,Improve segmentation accuracy,3D reconstruction pipeline
+MEC,MEC Project,Mouse entorhinal cortex mapping,Validate manual annotations,Automated quality control
+CA3,CA3 Project,Hippocampal CA3 region study,Complete tracing tasks,Cross-species comparison

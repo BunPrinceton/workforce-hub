@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workforce Management Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-people-fill"></i> Workforce Management Hub
+            </span>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-light btn-sm" onclick="initializeSampleData()">
+                    <i class="bi bi-database-add"></i> Load Sample Data
+                </button>
+                <button class="btn btn-success btn-sm" onclick="exportData()">
+                    <i class="bi bi-download"></i> Export Current View
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Summary Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">Total Employees</h6>
+                                <h2 class="mb-0" id="stat-total-employees">-</h2>
+                            </div>
+                            <i class="bi bi-people fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">On Leave</h6>
+                                <h2 class="mb-0" id="stat-on-leave">-</h2>
+                            </div>
+                            <i class="bi bi-calendar-x fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">Active Projects</h6>
+                                <h2 class="mb-0" id="stat-total-projects">-</h2>
+                            </div>
+                            <i class="bi bi-folder fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">Monthly Spend</h6>
+                                <h2 class="mb-0" id="stat-monthly-spend">-</h2>
+                            </div>
+                            <i class="bi bi-currency-dollar fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="bi bi-funnel"></i> Filters</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Search</label>
+                            <input type="text" class="form-control" id="search-box" placeholder="Name or ID...">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Project</label>
+                            <select class="form-select" id="filter-project">
+                                <option value="">All Projects</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Grant</label>
+                            <select class="form-select" id="filter-grant">
+                                <option value="">All Grants</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Status</label>
+                            <select class="form-select" id="filter-status">
+                                <option value="">All Statuses</option>
+                                <option value="Active">Active</option>
+                                <option value="Temp Leave">Temp Leave</option>
+                                <option value="Resigned">Resigned</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Cohort</label>
+                            <select class="form-select" id="filter-cohort">
+                                <option value="">All Cohorts</option>
+                                <option value="1">Cohort 1</option>
+                                <option value="2">Cohort 2</option>
+                                <option value="3">Cohort 3</option>
+                                <option value="4">Cohort 4</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Position</label>
+                            <select class="form-select" id="filter-position">
+                                <option value="">All Positions</option>
+                                <option value="OIC">OIC</option>
+                                <option value="TL">Team Lead</option>
+                                <option value="Agent">Agent</option>
+                            </select>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Visible Columns</label>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="employee_id" id="col-id" checked>
+                                <label class="form-check-label" for="col-id">Employee ID</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="name" id="col-name" checked>
+                                <label class="form-check-label" for="col-name">Name</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="email" id="col-email" checked>
+                                <label class="form-check-label" for="col-email">Email</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="position" id="col-position" checked>
+                                <label class="form-check-label" for="col-position">Position</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="cohort" id="col-cohort" checked>
+                                <label class="form-check-label" for="col-cohort">Cohort</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="status" id="col-status" checked>
+                                <label class="form-check-label" for="col-status">Status</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="project" id="col-project" checked>
+                                <label class="form-check-label" for="col-project">Project</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="grant" id="col-grant" checked>
+                                <label class="form-check-label" for="col-grant">Grant</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-secondary w-100" onclick="clearFilters()">
+                            <i class="bi bi-x-circle"></i> Clear All Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Data Table -->
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-table"></i> Employee Data</h5>
+                        <span class="badge bg-light text-dark" id="result-count">0 results</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped" id="employee-table">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="sortable col-employee_id" onclick="sortTable('employee_id')">
+                                            Employee ID <i class="bi bi-arrow-down-up"></i>
+                                        </th>
+                                        <th class="sortable col-name" onclick="sortTable('name')">
+                                            Name <i class="bi bi-arrow-down-up"></i>
+                                        </th>
+                                        <th class="col-email">Email</th>
+                                        <th class="sortable col-position" onclick="sortTable('position')">
+                                            Position <i class="bi bi-arrow-down-up"></i>
+                                        </th>
+                                        <th class="sortable col-cohort" onclick="sortTable('cohort')">
+                                            Cohort <i class="bi bi-arrow-down-up"></i>
+                                        </th>
+                                        <th class="sortable col-status" onclick="sortTable('employment_status')">
+                                            Status <i class="bi bi-arrow-down-up"></i>
+                                        </th>
+                                        <th class="col-project">Project</th>
+                                        <th class="col-grant">Grant</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employee-table-body">
+                                    <!-- Data populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Detail Modal -->
+    <div class="modal fade" id="employeeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="employeeModalLabel">Employee Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="employeeModalBody">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

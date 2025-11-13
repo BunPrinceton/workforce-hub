@@ -1,0 +1,5 @@
+grant_id,grant_name,total_amount,amount_used,start_date,end_date,description
+U24FLY001,Fly Project Grant,500000,125000,2024-01-01,2026-12-31,Primary funding for Fly project research
+U24RET002,Retina Project Grant,750000,200000,2023-06-01,2026-05-31,Retina imaging and analysis
+U24MEC003,MEC Project Grant,300000,75000,2024-03-01,2025-12-31,MEC data collection
+U24CA3004,CA3 Project Grant,400000,150000,2023-09-01,2026-08-31,CA3 neural mapping
